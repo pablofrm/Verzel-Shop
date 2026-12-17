@@ -20,9 +20,16 @@ async function openCart(page) {
 }
 
 async function expectSummary(page, term, value) {
+  const keys = {
+    Subtotal: 'subtotal',
+    Desconto: 'desconto',
+    Frete: 'frete',
+    Total: 'total',
+  };
   const summary = page.getByRole('region', { name: 'Resumo do pedido' });
-  await expect(summary.getByText(term, { exact: true })).toBeVisible();
-  await expect(summary.getByText(value, { exact: true })).toBeVisible();
+  await expect(summary.locator(`dd[data-valor="${keys[term]}"]`)).toContainText(
+    value,
+  );
 }
 
 async function applyCoupon(page, coupon) {
