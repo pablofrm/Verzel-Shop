@@ -1,0 +1,15 @@
+{
+  "name": "verzel-shop-qa-automation",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Automação Playwright dos casos de teste de carrinho e checkout da Verzel Store",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:report": "playwright show-report",
+    "test:ui": "playwright test --ui"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0"
+  }
+}
