@@ -1,6 +1,6 @@
 # Verzel Store — QA manual e automação Playwright
 
-Projeto de teste técnico de QA para validar carrinho e checkout da Verzel Store, com casos de teste por heurísticas, Gherkin, evidências em vídeo e automação executável em Playwright.
+Projeto de teste técnico de QA para validar carrinho e checkout da Verzel Store, com casos de teste por heurísticas, Gherkin, evidências em vídeo e automação executável em Playwright e Cypress (JavaScript, Page Object).
 
 ## O que este repositório demonstra
 
@@ -78,3 +78,29 @@ Pablo Fernando Ramos Martins — Analista de QA.
 ## Relatório e prints
 
 A suíte gera relatório HTML e prints de cada cenário executado. Depois de `npm test`, abra com `npm run test:report`. Os prints ficam anexados aos testes no relatório e também nos artefatos de execução.
+
+## Cypress (JavaScript + Page Object)
+
+Mesmos 11 casos do Playwright, em Cypress com Page Object:
+
+```bash
+npm install
+npm run test:cypress
+npm run cypress:open
+```
+
+Estrutura Cypress:
+
+```text
+cypress/
+├── e2e/verzel-store.cy.js
+├── fixtures/products.json
+└── support/
+    ├── e2e.js
+    └── pages/
+        ├── ProductsPage.js
+        ├── CartPage.js
+        └── CartApi.js
+```
+
+A execução gera relatório HTML em `cypress/reports`, vídeos e print do resultado de cada cenário. Os dois bugs conhecidos (`CT-STR-02` e `CT-FUN-02`) estão documentados no próprio teste com esperado versus atual, porque o Cypress não tem equivalente direto ao `test.fail` do Playwright.
