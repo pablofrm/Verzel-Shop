@@ -13,7 +13,7 @@ describe('Verzel Store — carrinho e checkout (Cypress + Page Object)', () => {
     ProductsPage.expectAddButtonDisabled(products.backpack.name);
     ProductsPage.openCart();
 
-    CartPage.expectQuantity(products.backpack.name, 5);
+    CartPage.expectSummary('Subtotal', 'R$ 500,00');
     CartPage.expectIncreaseDisabled(products.backpack.name);
     CartPage.expectMessage('Limite de 5 unidades por produto.');
   });
