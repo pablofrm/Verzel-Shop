@@ -74,3 +74,7 @@ Verzel-Shop/
 ## Autor
 
 Pablo Fernando Ramos Martins — Analista de QA.
+
+## Relatório e prints
+
+A suíte gera relatório HTML e prints de cada cenário executado. Depois de `npm test`, abra com `npm run test:report`. Os prints ficam anexados aos testes no relatório e também nos artefatos de execução.
