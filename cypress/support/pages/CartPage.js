@@ -54,14 +54,6 @@ class CartPage {
     return this;
   }
 
-  expectQuantity(productName, quantity) {
-    cy.get(`[role="status"][aria-label="Quantidade de ${productName}"]`).should(
-      'have.text',
-      String(quantity),
-    );
-    return this;
-  }
-
   increaseQuantity(productName) {
     cy.get(`button[aria-label="Aumentar quantidade de ${productName}"]`).click();
     return this;
