@@ -10,7 +10,7 @@ module.exports = defineConfig({
   use: {
     baseURL: process.env.BASE_URL || 'https://verzel-store.qa-test-verzel-store.workers.dev',
     trace: 'retain-on-failure',
-    screenshot: 'only-on-failure',
+    screenshot: 'on',
     video: 'retain-on-failure',
   },
   projects: [
