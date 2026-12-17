@@ -39,7 +39,7 @@ BASE_URL=https://exemplo.com npm test
 | Caso | Cobertura |
 | --- | --- |
 | CT-STR-01 | Bloqueio da 6ª unidade pela interface |
-| CT-STR-02 | Bloqueio da 6ª unidade pela API (`422 QUANTIDADE_MAXIMA_EXCEDIDA`) |
+| CT-STR-02 | Bloqueio da 6ª unidade pela API — bug conhecido, marcado com `test.fail` |
 | CT-FUN-01 | Frete e desconto abaixo do limite |
 | CT-FUN-02 | Frete grátis no limite exato de R$ 200,00 — bug conhecido, marcado com `test.fail` |
 | CT-FUN-03 | Remoção do cupom antes de aplicar outro |
@@ -52,6 +52,7 @@ BASE_URL=https://exemplo.com npm test
 
 ## Observações honestas
 
+- `CT-STR-02` está como `test.fail` porque a API retorna `200` ao receber quantidade 6, em vez de bloquear acima do limite de 5 unidades.
 - `CT-FUN-02` está como `test.fail` porque a regra esperada não é cumprida hoje: com subtotal exato de R$ 200,00, a loja cobra R$ 19,90 de frete e exibe “Faltam R$ 0,00 para o frete grátis.” Quando o bug for corrigido, o teste passará a falhar como “inesperadamente passou”, sinalizando que a marcação deve ser removida.
 - `CT-DAT-03` foi desenhado para produto de R$ 33,33, mas esse item não existe no catálogo atual. A automação valida a regra verificável de duas casas decimais com a massa disponível e registra a limitação no próprio teste.
 - Os vídeos de evidência manual permanecem na raiz com os nomes dos casos para rastreabilidade direta.
