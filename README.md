@@ -1,93 +1,75 @@
-﻿# Verzel Store - Automação Playwright
+# Verzel Store — QA manual e automação Playwright
 
-Este projeto contém uma automação de testes em JavaScript com Playwright para validar cenários do carrinho e checkout da Verzel Store.
+Projeto de teste técnico de QA para validar carrinho e checkout da Verzel Store, com casos de teste por heurísticas, Gherkin, evidências em vídeo e automação executável em Playwright.
 
-## Requisitos
+## O que este repositório demonstra
 
-- Node.js 18+
-- npm
-- Internet para acessar a aplicação de teste
+- Análise de regras de negócio: cupom, frete grátis, limite de quantidade, mensagens dinâmicas e responsividade.
+- Casos de teste agrupados por heurísticas em `Desafio.md`.
+- Evidências e matriz de rastreabilidade em `Evidencias_de_teste.md`.
+- Automação Playwright em `tests/verzel-store.spec.js`, cobrindo todos os casos criados.
+- Bug conhecido documentado sem esconder falha: frete grátis no limite exato de R$ 200,00.
 
-## Instalação
+## Como executar
 
-1. Abra o terminal na pasta do projeto:
-
-```bash
-cd "C:\Users\pfrm8\OneDrive\Verzel-Shop"
-```
-
-2. Instale as dependências do projeto:
+Pré-requisitos: Node.js 18+ e npm.
 
 ```bash
 npm install
-```
-
-3. Instale os navegadores do Playwright:
-
-```bash
-npx playwright install
-```
-
-## Executando os testes
-
-### Rodar todos os testes
-
-```bash
-npx playwright test
-```
-
-### Rodar um arquivo específico
-
-```bash
-npx playwright test tests/verzel-store.spec.js
-```
-
-### Rodar em modo visível (headed)
-
-```bash
-npx playwright test --headed
-```
-
-### Abrir o relatório HTML
-
-```bash
-npx playwright show-report
-```
-
-## Scripts prontos
-
-O projeto já inclui os seguintes scripts no `package.json`:
-
-```bash
+npx playwright install chromium
 npm test
+```
+
+Outros comandos:
+
+```bash
 npm run test:headed
 npm run test:report
+npm run test:ui
 ```
 
-## Casos cobertos
+A URL padrão é `https://verzel-store.qa-test-verzel-store.workers.dev`. Para apontar para outro ambiente:
 
-- CT-STR-01: Bloqueio de quantidade máxima via interface
-- CT-STR-02: Bloqueio de quantidade máxima via API
-- CT-FUN-01: Regras combinadas de frete e desconto abaixo do limite
-
-## Observação importante
-
-Durante a execução real, o cenário `CT-STR-02` falhou porque a API retornou `200` em vez de `400` ao receber quantidade 6 do mesmo produto. Isso indica que a regra de limite de 5 unidades ainda não está sendo aplicada corretamente pela API.
-
-## URL testada
-
-```text
-https://verzel-store.qa-test-verzel-store.workers.dev/
+```bash
+BASE_URL=https://exemplo.com npm test
 ```
 
-## Estrutura do projeto
+## Cobertura automatizada
+
+| Caso | Cobertura |
+| --- | --- |
+| CT-STR-01 | Bloqueio da 6ª unidade pela interface |
+| CT-STR-02 | Bloqueio da 6ª unidade pela API (`422 QUANTIDADE_MAXIMA_EXCEDIDA`) |
+| CT-FUN-01 | Frete e desconto abaixo do limite |
+| CT-FUN-02 | Frete grátis no limite exato de R$ 200,00 — bug conhecido, marcado com `test.fail` |
+| CT-FUN-03 | Remoção do cupom antes de aplicar outro |
+| CT-DAT-01 | Sanitização de espaços e caixa do cupom |
+| CT-DAT-02 | Cupom inválido sem alterar valores |
+| CT-DAT-03 | Valores monetários com duas casas decimais |
+| CT-PLA-01 | Mensagens legíveis em viewport mobile 360×640 |
+| CT-OPE-01 | Revogação do frete grátis ao cair abaixo do limite |
+| CT-TIM-01 | Cupom expirado sem alterar valores |
+
+## Observações honestas
+
+- `CT-FUN-02` está como `test.fail` porque a regra esperada não é cumprida hoje: com subtotal exato de R$ 200,00, a loja cobra R$ 19,90 de frete e exibe “Faltam R$ 0,00 para o frete grátis.” Quando o bug for corrigido, o teste passará a falhar como “inesperadamente passou”, sinalizando que a marcação deve ser removida.
+- `CT-DAT-03` foi desenhado para produto de R$ 33,33, mas esse item não existe no catálogo atual. A automação valida a regra verificável de duas casas decimais com a massa disponível e registra a limitação no próprio teste.
+- Os vídeos de evidência manual permanecem na raiz com os nomes dos casos para rastreabilidade direta.
+
+## Estrutura
 
 ```text
 Verzel-Shop/
+├── Desafio.md
+├── Evidencias_de_teste.md
+├── README.md
 ├── package.json
 ├── playwright.config.js
-├── README.md
 ├── tests/
 │   └── verzel-store.spec.js
-└── ...
+└── CT-*.mp4
 ```
+
+## Autor
+
+Pablo Fernando Ramos Martins — Analista de QA.
