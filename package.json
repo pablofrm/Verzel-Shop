@@ -2,14 +2,20 @@
   "name": "verzel-shop-qa-automation",
   "version": "1.0.0",
   "private": true,
-  "description": "Automação Playwright dos casos de teste de carrinho e checkout da Verzel Store",
+  "description": "Automação Playwright e Cypress dos casos de teste de carrinho e checkout da Verzel Store",
   "scripts": {
     "test": "playwright test",
     "test:headed": "playwright test --headed",
     "test:report": "playwright show-report",
-    "test:ui": "playwright test --ui"
+    "test:ui": "playwright test --ui",
+    "test:playwright": "playwright test",
+    "test:cypress": "cypress run",
+    "cypress:open": "cypress open",
+    "test:all": "npm run test:playwright && npm run test:cypress"
   },
   "devDependencies": {
-    "@playwright/test": "^1.49.0"
+    "@playwright/test": "^1.49.0",
+    "cypress": "^14.5.0",
+    "cypress-mochawesome-reporter": "^3.8.2"
   }
 }
